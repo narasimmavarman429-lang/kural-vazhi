@@ -193,7 +193,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         audioGranted = ContextCompat.checkSelfPermission(
-            this, Manifest.RECORD_AUDIO
+            this, Manifest.permission.RECORD_AUDIO
         ) == PackageManager.PERMISSION_GRANTED
 
         // Text-to-Speech in Tamil
@@ -276,7 +276,7 @@ class MainActivity : ComponentActivity() {
 
     private fun startListening(mode: ListenMode) {
         if (!audioGranted) {
-            requestAudio.launch(Manifest.RECORD_AUDIO)
+            requestAudio.launch(Manifest.permission.RECORD_AUDIO)
             return
         }
         val r = recognizer
